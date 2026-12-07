@@ -1,4 +1,5 @@
 -- Migrated from tmux, Herdr and Ghostty. Conflicts resolved in favour of Herdr.
+-- Theme: Rex has no init.lua theme setting; bootstrap.sh imports themes/Monokai Pro Machine into Rex.app.
 
 -- tmux: repeat mode (for bind -r)
 rex.mode("repeat", { exclusive = true })

@@ -199,6 +199,23 @@ if [ "$ACTIVE_PROFILE" = "home" ]; then
   fi
 fi
 
+# Rex: theme lives in the app's preferences, not init.lua, so import it through the running app
+info "Applying Rex theme..."
+REX_THEME="$HOME/.config/rex/themes/Monokai Pro Machine"
+REX_APP_CLIENT=""
+if command -v rex &>/dev/null; then
+  REX_APP_CLIENT="$(rex client ls --json 2>/dev/null |
+    jq -r '[.clients[] | select(.info.kind == "app" and .info.platform == "macos")][0].client_id // empty')"
+fi
+if [ -z "$REX_APP_CLIENT" ]; then
+  warn "Rex.app not running — open it, turn on Settings → General → Remote Control, then re-run"
+elif rex -C "$REX_APP_CLIENT" do client.theme.import path="$REX_THEME" 2>/dev/null ||
+  rex -C "$REX_APP_CLIENT" do client.theme.change name="Monokai Pro Machine"; then
+  success "Rex theme set to Monokai Pro Machine"
+else
+  warn "Rex theme not applied — check Rex Settings → General → Remote Control is on"
+fi
+
 echo ""
 success "Setup complete!"
 echo ""
