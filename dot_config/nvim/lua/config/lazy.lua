@@ -23,8 +23,9 @@ require("lazy").setup({
 		lazy = false,
 		version = false,
 	},
-	install = { colorscheme = { "catppuccin", "habamax" } },
-	checker = { enabled = true },
+	install = { colorscheme = { "monokai-pro-machine", "habamax" } },
+	-- check for plugin updates in the background, but don't interrupt startup with a hit-enter prompt
+	checker = { enabled = true, notify = false },
 	performance = {
 		rtp = {
 			disabled_plugins = {

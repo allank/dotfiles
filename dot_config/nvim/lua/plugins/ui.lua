@@ -1,14 +1,13 @@
 return {
-	-- Colorscheme
+	-- Colorscheme: matches Rex's "Monokai Pro Machine" theme (dot_config/rex/themes)
 	{
-		"catppuccin/nvim",
-		name = "catppuccin",
+		"loctvl842/monokai-pro.nvim",
 		priority = 1000,
 		lazy = false,
 		opts = {},
 		config = function(_, opts)
-			require("catppuccin").setup(opts)
-			vim.cmd.colorscheme("catppuccin")
+			require("monokai-pro").setup(opts)
+			vim.cmd.colorscheme("monokai-pro-machine")
 		end,
 	},
 
