@@ -37,3 +37,7 @@ rex.bind("ctrl+s>shift+'", "pane.split", { direction = "down" })
 
 -- Spaces and tabs: cmd+n opens a new session in the sidebar (replaces New Window); cmd+t stays New Tab (Rex default)
 rex.bind("cmd+n", "session.new")
+
+-- rex-panels (~/.config/rex/rex-panels -> ~/Dev/rex-panels)
+require("rex-panels")
+rex.bind("ctrl+s>f", "rex_panels_files")

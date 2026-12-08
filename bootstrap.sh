@@ -70,6 +70,18 @@ if ! command -v chezmoi &>/dev/null; then
   brew install chezmoi || error "Failed to install chezmoi"
 fi
 
+# Clone rex-panels before chezmoi links ~/.config/rex/rex-panels to it
+REX_PANELS_DIR="$HOME/Dev/rex-panels"
+if [ ! -d "$REX_PANELS_DIR" ]; then
+  info "Cloning rex-panels into $REX_PANELS_DIR..."
+  mkdir -p "$HOME/Dev"
+  if git clone https://github.com/allank/rex-panels.git "$REX_PANELS_DIR"; then
+    success "rex-panels cloned"
+  else
+    warn "Could not clone rex-panels; ~/.config/rex/rex-panels will dangle until you clone it"
+  fi
+fi
+
 # Initialize chezmoi with this repo
 info "Setting up dotfiles with chezmoi..."
 if [ -d "$HOME/.local/share/chezmoi" ]; then
