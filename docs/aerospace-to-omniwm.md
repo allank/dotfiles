@@ -10,7 +10,7 @@ Notes from migrating a keyboard-driven Aerospace setup (Hyper key, letter worksp
 
 | Aerospace | OmniWM | Notes |
 |---|---|---|
-| `~/.aerospace.toml` | `~/.config/omniwm/settings.toml` | Live-reloads on save. See [§3](#3-the-config-file-is-strict-read-this-before-editing) before editing. |
+| `~/.aerospace.toml` | `~/.config/omniwm/settings.luau` | Live-reloads on save. See [§3](#3-the-config-file-omniwm-09-and-later) before editing. |
 | `workspace B` | `switchWorkspace.N` | Workspace names must be **numbers**. See [§2](#2-letter-workspaces). |
 | `move-node-to-workspace B` | `moveToWorkspace.N` | Same zero-based numbering. |
 | `workspace-back-and-forth` | `workspaceBackAndForth` | Also `workspaceAutoBackAndForth = true`: pressing the current workspace's key goes back. |
@@ -76,35 +76,16 @@ type = "secondary"
 
 ---
 
-## 3. The config file is strict (read this before editing)
+## 3. The config file (OmniWM 0.9 and later)
 
-This caused the most trouble.
+OmniWM 0.9.0 replaced `settings.toml` with `~/.config/omniwm/settings.luau`, a Luau table. It generates the Luau file from an existing `settings.toml` only if no `.luau` exists yet, so a chezmoi-managed TOML overlay is silently ignored on a fresh install.
 
-- **Every section must be present.** If any of about 30 top-level tables is missing, OmniWM rejects the whole file. You can't hand-write a small config the way you can with Aerospace.
-- **OmniWM rewrites the file** whenever you change something in its Settings window.
-- **`[[hotkeys]]` replaces everything.** Any action you don't list is unassigned. That's useful, because it clears the default Option-key shortcuts, but you must list every shortcut you want.
-- An **unknown or duplicate hotkey ID** rejects the whole file.
+- **Omitted keys use defaults.** Unlike the TOML format, you can hand-write a small file with only your settings.
+- **Lists replace the default list.** `workspaces`, `hotkeys` and `appRules` are the whole saved list. Any hotkey action you don't list is unassigned, which clears the default Option-key shortcuts, so list every shortcut you want.
+- An **unknown or duplicate hotkey ID** is rejected.
+- **OmniWM edits the file in place** when you change something in its Settings window, keeping comments. Commit those edits or the next `chezmoi apply` overwrites them.
 
-**Approach that works:**
-
-1. Launch OmniWM once so it writes a complete default `settings.toml`.
-2. Keep only *your* changes in a separate file.
-3. Merge them in. With chezmoi, a modify template does this. Save it as `dot_config/omniwm/modify_settings.toml`:
-
-```gotemplate
-{{- /* chezmoi:modify-template */ -}}
-{{- if eq (trim .chezmoi.stdin) "" -}}
-{{-   .chezmoi.stdin -}}
-{{- else -}}
-{{-   $current := fromToml .chezmoi.stdin -}}
-{{-   $overlay := fromToml (includeTemplate "omniwm-settings.toml" .) -}}
-{{-   toToml (mergeOverwrite $current $overlay) -}}
-{{- end -}}
-```
-
-Put your settings in `.chezmoitemplates/omniwm-settings.toml`. Tables are merged key by key, and arrays (`workspaces`, `hotkeys`, `appRules`) replace OmniWM's entirely. If OmniWM hasn't been launched yet, the template writes nothing. Apply with `chezmoi apply ~/.config/omniwm/settings.toml`.
-
-The merge never deletes keys. If you remove a setting from your overlay, the old value stays in OmniWM's file until you change it.
+This repo manages the whole file as `dot_config/omniwm/settings.luau`. Apply with `chezmoi apply ~/.config/omniwm/settings.luau`. The `.luau` extension is verified against the app; the minimal-file behaviour comes from the [configuration docs](https://omniwm.app/config/configuration/).
 
 Not using chezmoi? Edit the generated file in place, or use the Settings UI and copy the result into your dotfiles.
 
@@ -217,7 +198,7 @@ If you already use Alfred or Raycast, keep clipboard history off: `[clipboard] h
 
 1. Quit Aerospace. Run `brew install --cask omniwm`, launch it, and grant Accessibility permission.
 2. Grant Screen Recording permission if you want Overview thumbnails.
-3. Let OmniWM write its default `settings.toml`, then merge your changes in ([§3](#3-the-config-file-is-strict-read-this-before-editing)).
+3. Apply your `settings.luau` ([§3](#3-the-config-file-omniwm-09-and-later)).
 4. Define *all* workspaces, with letters as `displayName` on numbers 10+ ([§2](#2-letter-workspaces)).
 5. List *every* hotkey you want with explicit modifiers ([§4](#4-hyper-key)), remembering the zero-based workspace IDs.
 6. Port `on-window-detected` rules to `[[appRules]]`, and float only fixed-size apps ([§7](#7-floating-windows-the-trap)).

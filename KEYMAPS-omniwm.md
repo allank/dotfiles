@@ -171,7 +171,7 @@ Prefix is `C-s`, same as tmux. Herdr's model maps onto tmux's: **space** ≈ ses
 ## OmniWM (Window Manager)
 
 All OmniWM bindings use `⌥⌘⌃` (Caps Lock via Hyperkey) as the modifier; add `⇧` for the "move" variant.
-Config: `.chezmoitemplates/omniwm-settings.toml`, applied with `chezmoi apply ~/.config/omniwm/settings.toml`.
+Config: `dot_config/omniwm/settings.luau`, applied with `chezmoi apply ~/.config/omniwm/settings.luau`.
 
 ### Layout
 
