@@ -39,9 +39,20 @@ local settings: OmniWMSettings = {
         showWorkspaceName = true,
         showIcon = false,
     },
-    -- Clipboard history is handled by Alfred
+    -- Clipboard history lives in the command palette (Clipboard mode, replaces Alfred)
     clipboard = {
-        historyEnabled = false,
+        historyEnabled = true,
+    },
+    -- One search box over windows, apps, commands and files; results show on open (so Clipboard lists history before typing)
+    commandPalette = {
+        unifiedSearch = true,
+        openExpanded = true,
+    },
+    -- Launcher entries show up in the palette (Launcher mode, or unified search)
+    launcher = {
+        entries = {
+            { id = "E3F2415A-07C5-42AA-A7D8-6FBA5676C37C", name = "Strip clipboard formatting", keywords = "plain paste", kind = "command", command = "pbpaste | pbcopy", terminal = "background" },
+        },
     },
     -- Blur (backgroundEffect) only shows when opacity is below 1.0
     quakeTerminal = {
@@ -218,7 +229,8 @@ local settings: OmniWMSettings = {
         { id = "toggleQuakeTerminal", binding = "Control+Option+Command+Grave" },
         { id = "toggleScratchpad.1", binding = "Control+Option+Command+S" },
         { id = "assignFocusedWindowToScratchpad.1", binding = "Control+Option+Shift+Command+S" }, -- press again to return the window to the layout
-        { id = "openCommandPalette", binding = "Control+Option+Command+Space" },
+        { id = "openCommandPalette", binding = "Command+Space" }, -- was Alfred's key; fall back to Control+Option+Command+Space if rejected
+        { id = "openCommandPalette.clipboard", binding = "Command+Option+V" }, -- was Alfred's clipboard key; Shift+Enter pastes, row menu has Paste Without Formatting
         { id = "toggleOverview", binding = "Control+Option+Command+O" },
     },
 
@@ -232,7 +244,6 @@ local settings: OmniWMSettings = {
         { bundleId = "com.spotify.client", assignToWorkspace = "13" }, -- M
         { bundleId = "md.Obsidian", assignToWorkspace = "14" }, -- N
         { bundleId = "com.apple.Preview", layout = "float" },
-        { bundleId = "com.runningwithcrayons.Alfred-Preferences", layout = "float" },
     },
 }
 return settings

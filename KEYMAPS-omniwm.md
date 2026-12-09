@@ -250,7 +250,8 @@ Pressing the shortcut for the workspace you're already on returns to the previou
 |-----|--------|
 | `⌥⌘⌃ Tab` | Switch to previous workspace |
 | `⌥⌘⌃⇧ Tab` | Move workspace to monitor on the right (no wrap) |
-| `⌥⌘⌃ Space` | Command palette (`⌘1-6` switch modes) |
+| `⌘ Space` | Command palette (`⌘1-6` switch modes) |
+| `⌥⌘ V` | Clipboard history (`⇧↩` pastes; row menu has Paste Without Formatting) |
 | `⌥⌘⌃ o` | Overview |
 
 ### Mouse & Trackpad (Niri)
