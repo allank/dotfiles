@@ -233,4 +233,4 @@ Pressing the shortcut for the workspace you're already on returns to the previou
 | 3-finger horizontal swipe | Scroll columns |
 | `⌥⇧` + scroll wheel | Scroll columns |
 
-Aerospace is no longer installed. Its config is kept in `dot_config/aerospace/` (re-enable the tap and cask in `Brewfile.tmpl` to switch back); see `docs/aerospace-to-omniwm.md` for the migration notes.
+Aerospace is no longer installed. Its config is kept in `dot_config/aerospace/`; see `docs/aerospace-to-omniwm.md` for the migration notes.

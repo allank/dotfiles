@@ -1,0 +1,2 @@
+# Targets chezmoi deletes from the home directory on apply
+.claude/hooks/tmux-agent-state.sh

@@ -125,7 +125,7 @@ local settings: OmniWMSettings = {
             layoutType = "default",
             monitorAssignment = { type = "main" },
         },
-        -- Browser: Chrome, Firefox
+        -- Browser: Brave, Chrome
         {
             id = "780FF83F-6534-433B-BA4A-82538E30EC8B",
             name = "10",
