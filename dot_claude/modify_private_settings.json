@@ -1,18 +1,18 @@
 #!/bin/sh
 # chezmoi modify script for ~/.claude/settings.json.
 # Claude Code rewrites this file itself, so chezmoi doesn't own it. This only
-# removes the retired tmux-bar hooks (calls to tmux-agent-state.sh) and leaves
-# every other setting and hook as it is. Delete this script once every machine
-# has run `chezmoi apply` with it.
+# removes the retired tmux-bar and Herdr hooks (calls to tmux-agent-state.sh or
+# herdr-agent-state.sh) and leaves every other setting and hook as it is.
+# Delete this script once every machine has run `chezmoi apply` with it.
 input=$(cat)
 [ -n "$input" ] || input='{}'
 printf '%s\n' "$input" | /opt/homebrew/bin/jq --indent 2 '
-  def tmuxbar: (.command // "") | test("tmux-agent-state\\.sh");
+  def retired: (.command // "") | test("(tmux|herdr)-agent-state\\.sh");
 
-  # drop tmux-bar hook entries, then any group or event left empty
+  # drop retired hook entries, then any group or event left empty
   if .hooks then
     .hooks |= (with_entries(
-      .value |= (map(.hooks |= map(select(tmuxbar | not))) | map(select(.hooks | length > 0)))
+      .value |= (map(.hooks |= map(select(retired | not))) | map(select(.hooks | length > 0)))
     ) | with_entries(select(.value | length > 0)))
   else . end
 '

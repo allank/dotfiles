@@ -63,7 +63,7 @@ Keybindings for Neovim, Rex, Ghostty and OmniWM are in [KEYMAPS.md](KEYMAPS.md).
 │
 ├── dot_claude/                # → ~/.claude/
 │   ├── CLAUDE.md.tmpl         #   Global Claude instructions
-│   └── modify_private_settings.json  # Strips the retired tmux-bar hooks from settings.json
+│   └── modify_private_settings.json  # Strips retired tmux-bar/Herdr hooks from settings.json
 │
 ├── dot_gemini/                # → ~/.gemini/
 │   └── GEMINI.md              #   Global Gemini CLI instructions (both profiles)
@@ -92,7 +92,7 @@ Keybindings for Neovim, Rex, Ghostty and OmniWM are in [KEYMAPS.md](KEYMAPS.md).
 
 `bootstrap.sh` sets the base `~/.claude/settings.json` (permissions, fullscreen TUI, the `rtk` hook), registers marketplaces and installs plugins. Claude must be on `PATH` before the plugin section runs; if it isn't, re-run bootstrap after `claude login`.
 
-Claude Code writes to `~/.claude/settings.json` at runtime, so chezmoi doesn't own it. `dot_claude/modify_private_settings.json` is a chezmoi modify script that only removes the retired tmux-bar hook entries and leaves everything else alone; it can go once every machine has applied it. `bootstrap.sh` and `claude plugin list` are the sources of truth for what's installed.
+Claude Code writes to `~/.claude/settings.json` at runtime, so chezmoi doesn't own it. `dot_claude/modify_private_settings.json` is a chezmoi modify script that only removes the retired tmux-bar and Herdr hook entries and leaves everything else alone; it can go once every machine has applied it. `bootstrap.sh` and `claude plugin list` are the sources of truth for what's installed.
 
 Work machine manual steps (not automated):
 - `claude plugin install slack@claude-plugins-official`
