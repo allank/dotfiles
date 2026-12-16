@@ -105,7 +105,7 @@ defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadRightC
 ###############################################################################
 info "Configuring Spotlight..."
 
-# Disable the "Show Spotlight search" shortcut (⌘Space) so Alfred gets it instead
+# Disable the "Show Spotlight search" shortcut (⌘Space) so the OmniWM command palette gets it instead
 # (64 = Show Spotlight search, per Apple's symbolic hotkey table; 65 = Finder search window, untouched)
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 "<dict><key>enabled</key><false/></dict>"
 

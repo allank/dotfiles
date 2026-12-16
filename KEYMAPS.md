@@ -1,9 +1,10 @@
 # Keymaps Reference
 
-Quick reference for all custom keybindings across Neovim, Tmux, Herdr, Herdr app, and Aerospace.
+Quick reference for the custom keybindings in Neovim, Rex, Ghostty and OmniWM.
 
 > **Legend**: `<leader>` = Space, `C-` = Control, `S-` = Shift, `⌥-` = Option, `⌥⌘⌃` = Option+Command+Control
-> **Note**: ⌥⌘⌃ is remaps to `<CAPS>` for ease of use
+> **Note**: Caps Lock sends ⌥⌘⌃ (Hyper) via Hyperkey.app
+
 ---
 
 ## Neovim
@@ -77,126 +78,82 @@ Quick reference for all custom keybindings across Neovim, Tmux, Herdr, Herdr app
 |-----|--------|
 | `gc` / `gcc` | Toggle comment (motion / line) |
 | `sa` / `sd` / `sr` | Add / delete / replace surround |
+| `a` / `i` text objects | Extended around/inside objects (mini.ai) |
 | Bracket/quote pairs | Auto-close on insert (mini.pairs) |
 
 ---
 
-## Tmux
+## Rex (Terminal)
 
-Prefix is `C-s` (not the tmux default `C-b`). Model: one **tmux session per project**,
-one **window per Claude session**, panes split a single Claude session's terminal
-(not separate Claude sessions).
+Config: `dot_config/rex/init.lua`. Prefix is `C-s`, kept from tmux and Herdr. `prefix x` means press `C-s`, then `x`. Only the custom bindings are listed; everything else is a Rex default (e.g. `⌘T` new tab).
 
-```
- SERVER
-   │
-   ├── SESSION "frontend" ──────────┐
-   │     ├── WINDOW 1 "claude"      │  window = one Claude session
-   │     │     ├── pane 0 (claude)  │  panes split *within* a Claude session
-   │     │     └── pane 1 (shell)   │  (e.g. running tests beside it)
-   │     └── WINDOW 2 "claude"      │
-   │                                │
-   ├── SESSION "backend" ───────────┘   switch sessions: prefix C-j (picker)
-   │     └── WINDOW 1 "claude"
-   │
-   └── SESSION "dotfiles"
-         └── WINDOW 1 "claude"
-
-   switch windows: ⌥-n / ⌥-p (no prefix), or prefix n / p
-   navigate panes: C-h / C-j / C-k / C-l (no prefix)
-```
+Rex's model: **session** (listed in the sidebar) → **tab** → **pane**.
 
 ### Sessions
 
 | Key | Action |
 |-----|--------|
-| `prefix N` | Create a new session (prompts for a name) |
-| `prefix C-j` | Switch sessions/windows (tree picker) |
-| `prefix s` | Switch sessions (tmux default picker) |
+| `⌘N` | New session |
+| `prefix w` / `prefix C-j` | Switch session (picker) |
+| `prefix ⌥-n` / `prefix ⌥-p` | Next / previous session |
+| `prefix $` | Rename session |
 
-### Windows (= Claude sessions)
-
-| Key | Action |
-|-----|--------|
-| `prefix c` | Create a new window (opens in current pane's directory) |
-| `⌥-n` | Next window (no prefix needed) |
-| `⌥-p` | Previous window (no prefix needed) |
-| `prefix w` | Switch windows (tmux default picker) |
-
-### Panes (within a window)
+### Tabs
 
 | Key | Action |
 |-----|--------|
-| `prefix %` | Split pane vertically (side by side) |
-| `prefix "` | Split pane horizontally (stacked) |
-| `C-h` / `C-j` / `C-k` / `C-l` | Move focus left/down/up/right (no prefix) |
-| `prefix b` | Break pane out into its own window |
+| `prefix c` | New tab |
+| `⌥-n` / `⌥-p` | Next / previous tab (no prefix) |
+| `prefix n` / `prefix p` | Next / previous tab |
+| `prefix ,` | Rename tab |
 
-### Scroll & Copy (vi-style copy-mode)
+### Panes
 
 | Key | Action |
 |-----|--------|
-| Mouse wheel / drag | Scroll into copy-mode; drag selects and copies |
-| `prefix [` | Enter copy-mode manually |
-| `j` / `k` / `h` / `l` | Move by line/char (in copy-mode) |
-| `v` | Begin selection (in copy-mode) |
-| `y` | Yank selection to system clipboard |
-| `q` | Exit copy-mode |
+| `prefix %` | Split right (side by side) |
+| `prefix "` | Split down (stacked) |
+| `C-h` / `C-j` / `C-k` / `C-l` | Focus left/down/up/right (no prefix) |
+| `prefix h/j/k/l` | Focus left/down/up/right |
+| `prefix b` | Move pane to a new tab |
+
+### Panels and other
+
+| Key | Action |
+|-----|--------|
+| `prefix f` | rex-panels: browse files in the pane's folder |
+| `prefix g` | rex-panels: git changes in the pane's repo |
+| `prefix C-s` | Send a literal `C-s` to the program |
+| `prefix r` | Repeat mode: `C-s` sends a literal `C-s` each press; `Enter` / `Esc` exits |
+
+rex-panels lives in `~/Dev/rex-panels` and is linked to `~/.config/rex/rex-panels`; `bootstrap.sh` clones it. Theme is Monokai Pro Machine (`dot_config/rex/themes/`), imported into Rex.app by `bootstrap.sh`.
 
 ---
 
-## Herdr
+## Ghostty
 
-Prefix is `C-s`, same as tmux. Herdr's model maps onto tmux's: **space** ≈ session, **tab** ≈ window, **pane** ≈ pane.
+Config: `dot_config/ghostty/config`. Monokai Pro Machine theme, fish shell, Option acts as Alt.
 
-| Action | Tmux | Herdr |
-|---|---|---|
-| New session/space (prompts name) | `prefix N` | `prefix N` |
-| Rename session/space | `prefix $` *(stock default, unlisted above)* | `prefix $` |
-| Session/space tree picker | `prefix C-j` (full tree), `prefix w` (window-scoped), `prefix s` (session-scoped) — all `choose-tree` variants | `prefix w` (`goto` — single unscoped picker) |
-| Next/previous session/space | `prefix )` / `prefix (` *(stock default, unlisted above)* | `prefix ⌥-n` / `prefix ⌥-p` |
-| New window/tab | `prefix c` | `prefix c` |
-| Rename window/tab | `prefix ,` *(stock default, unlisted above)* | `prefix ,` |
-| Next/previous window/tab | `⌥-n` / `⌥-p` **(no prefix)**, or `prefix n` / `prefix p` | `⌥-n` / `⌥-p` **(no prefix)**, or `prefix n` / `prefix p` |
-| Split vertical / horizontal | `prefix %` / `prefix "` | `prefix %` / `prefix "` |
-| Navigate panes | `C-h/j/k/l` **(no prefix)**, or `prefix h/j/k/l` | `C-h/j/k/l` **(no prefix)**, or `prefix h/j/k/l` |
-| Zoom pane | `prefix z` *(stock default, unlisted above)* | `prefix z` |
-| Close pane | `prefix x` *(stock default, unlisted above)* | `prefix x` |
-| Break pane into new window/tab | `prefix b` | *no equivalent action* |
-| Detach | `prefix d` *(stock default, unlisted above)* | `prefix d` |
-| Copy mode | `prefix [` | `prefix [` |
+| Key | Action |
+|-----|--------|
+| `⌘.` | Toggle quick terminal (global) |
 
 ---
 
-## Herdr app (herdr.app)
+## OmniWM (Window Manager)
 
-The desktop app has no prefix key: every shortcut is a single key combination (`dot_config/herdr-app/keys.json`). Only the no-prefix Herdr bindings carry over; the rest use the app's defaults.
-
-| Action | Herdr | Herdr app |
-|---|---|---|
-| Next/previous tab | `⌥-n` / `⌥-p` | `⌥-n` / `⌥-p`, or `⌘⇧]` / `⌘⇧[` |
-| Navigate panes | `C-h/j/k/l` | `C-h/j/k/l`, or `⌘⌥←/↓/↑/→` |
-| Next/previous space | `prefix ⌥-n` / `prefix ⌥-p` | `⌘⌥]` / `⌘⌥[` |
-| Picker | `prefix w` | `⌘P` |
-| Rename tab / space | `prefix ,` / `prefix $` | `F2` / `⇧F2` |
-| Split vertical / horizontal | `prefix %` / `prefix "` | `⌘D` / `⌘⇧D` |
-| Detach | `prefix d` | *no equivalent* (closing the window keeps terminals running) |
-
-Theme is Monokai Pro Machine, copied from Ghostty (`themes/monokai-pro-machine.json`).
-
----
-
-## Aerospace (Window Manager)
-
-All Aerospace bindings use `alt-cmd-ctrl` (⌥⌘⌃) as the modifier.
+All OmniWM bindings use `⌥⌘⌃` (Caps Lock via Hyperkey) as the modifier; add `⇧` for the "move" variant.
+Config: `dot_config/omniwm/settings.luau`, applied with `chezmoi apply ~/.config/omniwm/settings.luau`.
 
 ### Layout
 
 | Key | Action |
 |-----|--------|
-| `⌥⌘⌃ /` | Toggle tiles layout (horizontal/vertical) |
-| `⌥⌘⌃ ,` | Toggle accordion layout |
-| `⌥⌘⌃ .` | Toggle floating/tiling |
+| `⌥⌘⌃ /` | Toggle workspace layout (Dwindle ↔ Niri) |
+| `⌥⌘⌃ ,` | Toggle fullscreen (window fills the workspace) |
+| `⌥⌘⌃ .` | Cycle column width 1/3 → 1/2 → 2/3 (Niri) |
+| `⌥⌘⌃⇧ ,` | Jump focus to floating windows and back |
+| `⌥⌘⌃ 0` | Balance window sizes |
 
 ### Focus
 
@@ -220,15 +177,19 @@ All Aerospace bindings use `alt-cmd-ctrl` (⌥⌘⌃) as the modifier.
 
 | Key | Action |
 |-----|--------|
-| `⌥⌘⌃ -` | Shrink window (-50) |
-| `⌥⌘⌃ =` | Grow window (+50) |
+| `⌥⌘⌃ -` | Shrink window (Dwindle) |
+| `⌥⌘⌃ =` | Grow window (Dwindle) |
+| `⌥⌘⌃⇧ -` | Shrink column width (Niri) |
+| `⌥⌘⌃⇧ =` | Grow column width (Niri) |
 
 ### Workspaces
+
+Letter workspaces are numbered 10–15 internally, with the letter as display name.
 
 | Key | Workspace |
 |-----|-----------|
 | `⌥⌘⌃ 1` | 1 - Mail & Calendar |
-| `⌥⌘⌃ 2` | 2 - Socials (Slack, Discord, WhatsApp) |
+| `⌥⌘⌃ 2` | 2 - Socials (Slack, Discord, WhatsApp, Telegram) |
 | `⌥⌘⌃ 3` | 3 - Work (Jira) |
 | `⌥⌘⌃ 4-9` | 4-9 |
 | `⌥⌘⌃ b` | B - Browser |
@@ -238,6 +199,8 @@ All Aerospace bindings use `alt-cmd-ctrl` (⌥⌘⌃) as the modifier.
 | `⌥⌘⌃ n` | N - Notes (Obsidian) |
 | `⌥⌘⌃ t` | T - Terminal (Ghostty) |
 
+Pressing the shortcut for the workspace you're already on returns to the previous one.
+
 ### Move Window to Workspace
 
 | Key | Action |
@@ -245,22 +208,29 @@ All Aerospace bindings use `alt-cmd-ctrl` (⌥⌘⌃) as the modifier.
 | `⌥⌘⌃⇧ 1-9` | Move to workspace 1-9 |
 | `⌥⌘⌃⇧ b/e/f/m/n/t` | Move to named workspace |
 
+### Terminal & Scratchpad
+
+| Key | Action |
+|-----|--------|
+| `` ⌥⌘⌃ ` `` | Toggle Quake terminal (embedded Ghostty) |
+| `⌥⌘⌃ s` | Show/hide scratchpad |
+| `⌥⌘⌃⇧ s` | Add/remove focused window to/from scratchpad |
+
 ### Other
 
 | Key | Action |
 |-----|--------|
 | `⌥⌘⌃ Tab` | Switch to previous workspace |
-| `⌥⌘⌃⇧ Tab` | Move workspace to next monitor |
-| `⌥⌘⌃⇧ ;` | Enter service mode |
+| `⌥⌘⌃⇧ Tab` | Move workspace to monitor on the right (no wrap) |
+| `⌘ Space` | Command palette (`⌘1-6` switch modes) |
+| `⌥⌘ V` | Clipboard history (`⇧↩` pastes; row menu has Paste Without Formatting) |
+| `⌥⌘⌃ o` | Overview |
 
-### Service Mode
+### Mouse & Trackpad (Niri)
 
-Enter with `⌥⌘⌃⇧ ;`, exit with `Esc`:
+| Input | Action |
+|-------|--------|
+| 3-finger horizontal swipe | Scroll columns |
+| `⌥⇧` + scroll wheel | Scroll columns |
 
-| Key | Action |
-|-----|--------|
-| `Esc` | Reload config & exit |
-| `r` | Reset/flatten workspace |
-| `f` | Toggle floating |
-| `Backspace` | Close all windows but current |
-| `⌥⌘⌃⇧ h/j/k/l` | Join with adjacent window |
+Aerospace is no longer installed. Its config is kept in `dot_config/aerospace/` (re-enable the tap and cask in `Brewfile.tmpl` to switch back); see `docs/aerospace-to-omniwm.md` for the migration notes.

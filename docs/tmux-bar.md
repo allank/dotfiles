@@ -1,5 +1,7 @@
 # tmux-bar
 
+> **Status: retired (December 2026).** Rex replaced tmux-bar as the daily terminal setup. The files below are still in the repo and still applied by chezmoi, but nothing depends on them. This document is kept as the design record.
+
 Herdr-style spaces, tabs and agent status built from tmux, Ghostty, SwiftBar and Claude Code hooks. No Herdr core and no Herdr app.
 
 **Non-goals:** splits managed from the menu, a sidebar window, persistence across reboots (tmux-resurrect can come later), anything remote.

@@ -10,9 +10,14 @@ cd ~/Dev/dotfiles
 ./bootstrap.sh
 ```
 
-During setup, you will be prompted to:
-1. Select a **Profile** (Home or Work). This determines which apps are installed and which Claude rules are deployed.
-2. Enter your **Git Name and Email**. This configures your identity without storing PII in the repository.
+During setup, you will be prompted for:
+1. A **Profile** (Home or Work), once by `bootstrap.sh` and once by `chezmoi init`. This determines which apps are installed and which Claude plugins are set up.
+2. Your **Git name, email and GitLab email** (by `chezmoi init`). This configures your identity without storing PII in the repository.
+
+After bootstrap:
+1. Open **Rex.app**, turn on Settings → General → Remote Control, then re-run `./bootstrap.sh` to import the Rex theme.
+2. Launch **OmniWM** and grant Accessibility (and Screen Recording, for Overview thumbnails).
+3. Open Neovim and let plugins install.
 
 ## Daily Usage
 
@@ -20,11 +25,13 @@ During setup, you will be prompted to:
 |------|---------|
 | **Add/remove packages** | Edit `Brewfile.tmpl` → `chezmoi apply` → `brew bundle --file=~/Brewfile` |
 | **Update all packages** | `brew upgrade` |
+| **See what chezmoi would change** | `chezmoi diff` |
 | **Apply dotfile changes** | `chezmoi apply` |
 | **Re-apply macOS settings** | `./macos-defaults.sh` |
-| **See what chezmoi would change** | `chezmoi diff` |
 | **Edit a dotfile** | `chezmoi edit ~/.config/fish/config.fish` |
-| **Update Claude rules** | Edit `dot_claude/rules/*.md` → `chezmoi apply` |
+| **Pull OmniWM Settings-window changes into the repo** | `chezmoi re-add ~/.config/omniwm/settings.luau` (otherwise `chezmoi apply` overwrites them) |
+
+Keybindings for Neovim, Rex, Ghostty and OmniWM are in [KEYMAPS.md](KEYMAPS.md).
 
 ## Structure
 
@@ -32,41 +39,60 @@ During setup, you will be prompted to:
 ├── Brewfile.tmpl              # Template for Brewfile (Home/Work packages)
 ├── bootstrap.sh               # One-time setup for new machines
 ├── macos-defaults.sh          # macOS system preferences
+├── hyperkey-defaults.sh       # Caps Lock → Hyper (⌃⌥⌘)
+├── sudo-touchid.sh            # TouchID for sudo
+├── .chezmoi.toml.tmpl         # Prompts for profile and Git identity
 │
 ├── dot_config/                # → ~/.config/
-│   ├── fish/config.fish
+│   ├── rex/                   #   Rex terminal: init.lua, theme, rex-panels link
+│   ├── omniwm/settings.luau   #   OmniWM window manager
+│   ├── ghostty/               #   Ghostty (also OmniWM's Quake terminal)
+│   ├── fish/config.fish.tmpl
 │   ├── nvim/
 │   ├── starship.toml
-│   ├── aerospace/
-│   ├── ghostty/
 │   ├── gitui/
-│   └── tmux/
+│   ├── aerospace/             #   Retired: kept to switch back from OmniWM
+│   ├── tmux/                  #   Retired: tmux + tmux-bar (docs/tmux-bar.md)
+│   ├── swiftbar/              #   Retired: tmux-bar menu
+│   ├── tspace/                #   Retired: tmux-bar Ghostty helper
+│   ├── herdr/                 #   Retired: Herdr
+│   └── herdr-app/             #   Retired: Herdr app
+│
+├── dot_local/bin/tspace       # → ~/.local/bin/ (retired: tmux-bar CLI)
 │
 ├── dot_claude/                # → ~/.claude/
-│   ├── CLAUDE.md.tmpl         #   Global Claude instructions (profile-aware)
-│   └── rules/                 #   Work profile only: writing rules for AI sessions
+│   ├── CLAUDE.md.tmpl         #   Global Claude instructions
+│   ├── hooks/                 #   tmux-bar agent-status hook
+│   └── modify_private_settings.json  # Adds the tmux-bar hooks to settings.json
 │
 ├── dot_gemini/                # → ~/.gemini/
 │   └── GEMINI.md              #   Global Gemini CLI instructions (both profiles)
 │
-├── dot_gitconfig.tmpl         # → ~/.gitconfig (Profile-aware identity)
-└── dot_gitignore_global       # → ~/.gitignore_global
+├── dot_gitconfig.tmpl         # → ~/.gitconfig (profile-aware identity)
+├── dot_gitconfig-gitlab.tmpl  # → ~/.gitconfig-gitlab
+├── dot_gitignore_global       # → ~/.gitignore_global
+│
+└── docs/
+    ├── aerospace-to-omniwm.md # Migration cheat sheet
+    ├── tmux-bar.md            # Retired tmux-bar design
+    └── adr/                   # Architecture decision records
 ```
 
 ## Profile differences
 
 | | Home | Work |
 |---|---|---|
-| GUI apps | Discord, Firefox | Slack |
-| Claude rules | — | `~/.claude/rules/` (7 files) |
-| Claude plugins | pm-craft, obsidian-tools + Antigravity skills | pm-craft, obsidian-tools + slack, Databricks AI Dev Kit |
+| GUI apps | Discord, Brave | — |
+| CLI tools | cloudflare-wrangler | — |
+| Claude plugins | pm-craft, obsidian-tools + Antigravity skills | pm-craft, obsidian-tools + slack, Databricks AI Dev Kit (manual) |
+| Claude Code settings | base | base + agent teams, `dark-ansi` theme |
 | GEMINI.md | ✓ | ✓ |
 
 ## Claude Code setup
 
-`bootstrap.sh` handles marketplace registration and plugin installs. `claude login` must be run before the Claude section executes — if Claude isn't authenticated when bootstrap runs, it prints the commands for you to run manually.
+`bootstrap.sh` sets the base `~/.claude/settings.json` (permissions, fullscreen TUI, the `rtk` hook), registers marketplaces and installs plugins. Claude must be on `PATH` before the plugin section runs; if it isn't, re-run bootstrap after `claude login`.
 
-`~/.claude/settings.json` **cannot be managed by chezmoi** — Claude Code writes to it at runtime. `bootstrap.sh` and `claude plugin list` are the sources of truth for what's installed.
+Claude Code writes to `~/.claude/settings.json` at runtime, so chezmoi doesn't own it. `dot_claude/modify_private_settings.json` is a chezmoi modify script that only adds the tmux-bar hook entries and leaves everything else alone. `bootstrap.sh` and `claude plugin list` are the sources of truth for what's installed.
 
 Work machine manual steps (not automated):
 - `claude plugin install slack@claude-plugins-official`
@@ -75,16 +101,21 @@ Work machine manual steps (not automated):
 ## What's Included
 
 ### CLI Tools
-fish, neovim, bat, eza, ripgrep, fzf, jq, starship, grc, tmux, gitui, dust, yazi, xh, rtk
+fish, neovim, bat, eza, ripgrep, fd, fzf, jq, starship, grc, chezmoi, gh, rtk, googleworkspace-cli, xh, dust, yazi, glow, pandoc, claude-code, antigravity-cli
 
 ### Development
-python, uv, ruff, go, gopls, node, hugo, foundry, docker, colima
+python 3.12, uv, ruff, isort, go, goimports, node, rustup, zig, stylua, tree-sitter-cli, hugo, docker, colima, qemu
 
 ### GUI Apps
-Discord (Home) / Slack (Work), Spotify, Firefox, Obsidian, Bitwarden, Alfred, Ghostty, Aerospace, Antigravity, and more
+Rex (terminal), Ghostty, OmniWM (window manager, command palette, clipboard history), Hyperkey, Claude, Obsidian, Bitwarden, Spotify, Zotero, Discord and Brave (Home)
+
+tmux and SwiftBar are still in the Brewfile, left over from the retired tmux-bar setup.
 
 ### macOS Settings
-- Dock on right side, small icons
-- Finder shows path bar and status bar
-- Caps Lock → Hyper key (Cmd+Ctrl+Opt)
+- Dark mode
+- Dock on the right, small icons, auto-hide with no delay
+- Finder shows extensions, path bar and status bar; folders first
+- Caps Lock → Hyper key (⌃⌥⌘) via Hyperkey
+- Spotlight's ⌘Space shortcut disabled (the OmniWM command palette uses it)
+- Fast key repeat; smart quotes, dashes and auto-capitalisation off
 - Right-click on trackpad enabled
