@@ -74,6 +74,7 @@ local settings: OmniWMSettings = {
         labels = {
             ["1"] = "pad",
             ["2"] = "calc",
+            ["3"] = "horde",
         },
     },
 
@@ -243,6 +244,7 @@ local settings: OmniWMSettings = {
         { id = "toggleScratchpad.1", binding = "Control+Option+Command+S" },
         { id = "assignFocusedWindowToScratchpad.1", binding = "Control+Option+Shift+Command+S" }, -- press again to return the window to the layout
         { id = "toggleScratchpad.2", binding = "Control+Option+Command+C" }, -- Numi calculator (app rule below)
+        { id = "toggleScratchpad.3", binding = "Control+Option+Command+A" }, -- Horde
         { id = "openCommandPalette", binding = "Command+Space" }, -- was Alfred's key; fall back to Control+Option+Command+Space if rejected
         { id = "openCommandPalette.clipboard", binding = "Command+Option+V" }, -- was Alfred's clipboard key; Shift+Enter pastes, row menu has Paste Without Formatting
         { id = "openCommandPalette.files", binding = "Command+Shift+Space" }, -- Files mode (not in unified search; mode keys like Cmd+6 do nothing there)
@@ -260,6 +262,7 @@ local settings: OmniWMSettings = {
         { bundleId = "md.Obsidian", assignToWorkspace = "14" }, -- N
         { bundleId = "com.apple.Preview", layout = "float" },
         { bundleId = "com.dmitrynikolaev.numi", scratchpad = 2 }, -- calculator, toggled with Hyper+C
+        { bundleId = "com.allank.horde", scratchpad = 3 }, -- Horde, toggled with Hyper+A
     },
 }
 return settings

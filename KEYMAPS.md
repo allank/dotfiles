@@ -216,6 +216,7 @@ Pressing the shortcut for the workspace you're already on returns to the previou
 | `⌥⌘⌃ s` | Show/hide scratchpad |
 | `⌥⌘⌃⇧ s` | Add/remove focused window to/from scratchpad |
 | `⌥⌘⌃ c` | Show/hide Numi calculator (scratchpad 2; `init.luau` opens Numi when OmniWM starts) |
+| `⌥⌘⌃ a` | Show/hide Horde (scratchpad 3) |
 
 ### Other
 
