@@ -3,7 +3,7 @@
 Quick reference for the custom keybindings in Neovim, Rex, Ghostty and OmniWM.
 
 > **Legend**: `<leader>` = Space, `C-` = Control, `S-` = Shift, `⌥-` = Option, `⌥⌘⌃` = Option+Command+Control
-> **Note**: Caps Lock sends ⌥⌘⌃ (Hyper) via Hyperkey.app
+> **Note**: Caps Lock sends ⌥⌘⌃ (Hyper) via OmniWM's System Hyper Trigger (trialling it in place of Hyperkey.app)
 
 ---
 
@@ -142,7 +142,7 @@ Config: `dot_config/ghostty/config`. Monokai Pro Machine theme, fish shell, Opti
 
 ## OmniWM (Window Manager)
 
-All OmniWM bindings use `⌥⌘⌃` (Caps Lock via Hyperkey) as the modifier; add `⇧` for the "move" variant.
+All OmniWM bindings use `⌥⌘⌃` (Caps Lock) as the modifier; add `⇧` for the "move" variant.
 Config: `dot_config/omniwm/settings.luau`, applied with `chezmoi apply ~/.config/omniwm/settings.luau`.
 
 ### Layout
