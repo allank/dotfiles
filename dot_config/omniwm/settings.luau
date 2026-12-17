@@ -53,8 +53,10 @@ local settings: OmniWMSettings = {
     -- searchedModes leaves out Files: after typing, unified search holds Enter until
     -- every async search (Apps, Files) answers, and Files (Spotlight) is slow, so Enter
     -- looked dead. Files mode has its own key, Command+Shift+Space.
+    -- Trialling unifiedSearch = false: the palette opens on one mode with tabs, and
+    -- Cmd+1-6 switch modes (6 = Files). Set it back to true for the single search box.
     commandPalette = {
-        unifiedSearch = true,
+        unifiedSearch = false,
         openExpanded = true,
         searchedModes = { "windows", "applications", "commands" },
     },
