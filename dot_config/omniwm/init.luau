@@ -19,9 +19,16 @@ omniwm.timer({ afterSeconds = 3 }, function(ctx)
     omniwm.openApp(NUMI)
 end, { reads = { "windows" } })
 
--- Park the window that launch opens, so Numi starts hidden in its scratchpad.
--- Only acts once, after the timer opened Numi; Numi windows opened by hand stay put.
-omniwm.on("window.open", function()
+-- Size every Numi window as a small centred panel (it floats in its scratchpad, but
+-- otherwise keeps the half-screen size it had when tiled). Built-in display: 1440x870.
+-- Then park the window that launch opens, so Numi starts hidden in its scratchpad.
+-- The parking only acts once, after the timer opened Numi.
+omniwm.on("window.open", function(e: ConfigWindowEdge)
+    local id = e.id
+    -- The scratchpad rule floats the window just after it opens, so size it a moment later.
+    omniwm.timer({ afterSeconds = 1 }, function()
+        omniwm.dispatch("window", "set-floating-frame", id, { x = 460, y = 225, width = 520, height = 420 })
+    end)
     if hideNextNumiWindow then
         hideNextNumiWindow = false
         omniwm.dispatch(omniwm.cmd.scratchpad("toggle", 2))
