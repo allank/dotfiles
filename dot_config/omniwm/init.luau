@@ -34,3 +34,26 @@ omniwm.on("window.open", function(e: ConfigWindowEdge)
         omniwm.dispatch(omniwm.cmd.scratchpad("toggle", 2))
     end
 end, { filter = { bundleId = NUMI } })
+
+-- Horde lives in scratchpad 3 (Hyper+A, app rule in settings.luau). Open it once,
+-- a few seconds after OmniWM loads this file, unless its window is already there.
+local HORDE = "com.allank.horde"
+local hideNextHordeWindow = false
+
+omniwm.timer({ afterSeconds = 3 }, function(ctx)
+    for _, window in ctx.windows or {} do
+        if window.bundleId == HORDE then
+            return
+        end
+    end
+    hideNextHordeWindow = true
+    omniwm.openApp(HORDE)
+end, { reads = { "windows" } })
+
+-- Park the window that launch opens, so Horde starts hidden in its scratchpad.
+omniwm.on("window.open", function()
+    if hideNextHordeWindow then
+        hideNextHordeWindow = false
+        omniwm.dispatch(omniwm.cmd.scratchpad("toggle", 3))
+    end
+end, { filter = { bundleId = HORDE } })
