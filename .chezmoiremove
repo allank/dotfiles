@@ -1,3 +1,4 @@
 # Targets chezmoi deletes from the home directory on apply
 .claude/hooks/tmux-agent-state.sh
 .claude/hooks/herdr-agent-state.sh
+Library/LaunchAgents/local.numi.plist

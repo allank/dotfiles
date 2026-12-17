@@ -46,7 +46,7 @@ Keybindings for Neovim, Rex, Ghostty and OmniWM are in [KEYMAPS.md](KEYMAPS.md).
 │
 ├── dot_config/                # → ~/.config/
 │   ├── rex/                   #   Rex terminal: init.lua, theme, rex-panels link
-│   ├── omniwm/settings.luau   #   OmniWM window manager
+│   ├── omniwm/                #   OmniWM: settings.luau, init.luau (opens Numi for scratchpad 2)
 │   ├── ghostty/               #   Ghostty (also OmniWM's Quake terminal)
 │   ├── fish/config.fish.tmpl
 │   ├── nvim/
@@ -60,7 +60,6 @@ Keybindings for Neovim, Rex, Ghostty and OmniWM are in [KEYMAPS.md](KEYMAPS.md).
 │   └── herdr-app/             #   Retired: Herdr app
 │
 ├── dot_local/bin/tspace       # → ~/.local/bin/ (retired: tmux-bar CLI)
-├── private_Library/LaunchAgents/local.numi.plist  # Keeps Numi running for OmniWM scratchpad 2
 │
 ├── dot_claude/                # → ~/.claude/
 │   ├── CLAUDE.md.tmpl         #   Global Claude instructions
