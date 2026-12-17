@@ -4,11 +4,16 @@
 -- Changes made in the OmniWM Settings window are written back here; commit them or `chezmoi apply` overwrites them.
 -- Docs: https://omniwm.app/config/configuration/
 local settings: OmniWMSettings = {
-    -- Hyperkey.app already turns Caps Lock into Control+Option+Command
+    -- Hyperkey.app already turns Caps Lock into Control+Option+Command, so OmniWM
+    -- doesn't read Caps Lock itself, and its "Hyper" is those three modifiers.
+    -- Keep Shift out of Hyper: Hyper+Shift is the "move" variant of each binding.
+    -- If Hyper included Shift, Settings would show Hyper+1 for both switch and move.
     general = {
         systemHyperTrigger = "None",
+        hyperKeyModifiers = "Control+Option+Command",
         defaultLayoutType = "dwindle",
         workspaceAutoBackAndForth = true,
+        ipcEnabled = true, -- lets omniwmctl query and control OmniWM
     },
     -- Aerospace: inner 2, outer 0
     gaps = {
