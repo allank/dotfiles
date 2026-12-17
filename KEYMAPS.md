@@ -3,7 +3,7 @@
 Quick reference for the custom keybindings in Neovim, Rex, Ghostty and OmniWM.
 
 > **Legend**: `<leader>` = Space, `C-` = Control, `S-` = Shift, `⌥-` = Option, `⌥⌘⌃` = Option+Command+Control
-> **Note**: Caps Lock sends ⌥⌘⌃ (Hyper) via OmniWM's System Hyper Trigger (trialling it in place of Hyperkey.app)
+> **Note**: holding Caps Lock sends ⌥⌘⌃ (Hyper) via OmniWM's System Hyper Trigger; a quick tap still toggles Caps Lock
 
 ---
 

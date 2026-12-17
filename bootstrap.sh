@@ -118,14 +118,6 @@ else
   warn "Some macOS preferences could not be applied."
 fi
 
-# Configure Hyperkey
-info "Configuring Hyperkey..."
-if "$SCRIPT_DIR/hyperkey-defaults.sh"; then
-  success "Hyperkey configured"
-else
-  warn "Hyperkey configuration failed."
-fi
-
 # Set fish as default shell
 info "Setting fish as default shell..."
 FISH_PATH="$(which fish)"
@@ -234,7 +226,7 @@ echo ""
 info "Next steps:"
 echo "  1. Restart your terminal"
 echo "  2. Open Neovim and let plugins install"
-echo "  3. Launch OmniWM and grant Accessibility (and Screen Recording for Overview) when prompted"
+echo "  3. Launch OmniWM and grant Accessibility, Input Monitoring (Caps Lock as Hyper) and Screen Recording (Overview) when prompted"
 echo "     (its command palette takes ⌘Space — Spotlight's own shortcut was disabled above)"
 if ! command -v claude &>/dev/null; then
   echo "  4. claude login  →  then re-run: ./bootstrap.sh"

@@ -16,7 +16,7 @@ During setup, you will be prompted for:
 
 After bootstrap:
 1. Open **Rex.app**, turn on Settings → General → Remote Control, then re-run `./bootstrap.sh` to import the Rex theme.
-2. Launch **OmniWM** and grant Accessibility (and Screen Recording, for Overview thumbnails).
+2. Launch **OmniWM** and grant Accessibility, Input Monitoring (Caps Lock as Hyper) and Screen Recording (Overview thumbnails).
 3. Open Neovim and let plugins install.
 
 ## Daily Usage
@@ -39,7 +39,6 @@ Keybindings for Neovim, Rex, Ghostty and OmniWM are in [KEYMAPS.md](KEYMAPS.md).
 ├── Brewfile.tmpl              # Template for Brewfile (Home/Work packages)
 ├── bootstrap.sh               # One-time setup for new machines
 ├── macos-defaults.sh          # macOS system preferences
-├── hyperkey-defaults.sh       # Caps Lock → Hyper (⌃⌥⌘)
 ├── sudo-touchid.sh            # TouchID for sudo
 ├── .chezmoi.toml.tmpl         # Prompts for profile and Git identity
 ├── .chezmoiremove             # Retired files chezmoi deletes from ~
@@ -108,7 +107,7 @@ fish, neovim, bat, eza, ripgrep, fd, fzf, jq, starship, grc, chezmoi, gh, rtk, g
 python 3.12, uv, ruff, isort, go, goimports, node, rustup, zig, stylua, tree-sitter-cli, hugo, docker, colima, qemu
 
 ### GUI Apps
-Rex (terminal), Ghostty, OmniWM (window manager, command palette, clipboard history), Hyperkey, Numi, Claude, Obsidian, Bitwarden, Spotify, Zotero, Discord and Brave (Home)
+Rex (terminal), Ghostty, OmniWM (window manager, command palette, clipboard history, Caps Lock as Hyper), Numi, Claude, Obsidian, Bitwarden, Spotify, Zotero, Discord and Brave (Home)
 
 tmux and SwiftBar are still in the Brewfile, left over from the retired tmux-bar setup.
 
@@ -116,7 +115,7 @@ tmux and SwiftBar are still in the Brewfile, left over from the retired tmux-bar
 - Dark mode
 - Dock on the right, small icons, auto-hide with no delay
 - Finder shows extensions, path bar and status bar; folders first
-- Caps Lock → Hyper key (⌃⌥⌘) via Hyperkey
+- Caps Lock → Hyper key (⌃⌥⌘) via OmniWM (set in `settings.luau`; a quick tap still toggles Caps Lock)
 - Spotlight's ⌘Space shortcut disabled (the OmniWM command palette uses it)
 - Fast key repeat; smart quotes, dashes and auto-capitalisation off
 - Right-click on trackpad enabled

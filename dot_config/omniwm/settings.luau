@@ -4,9 +4,9 @@
 -- Changes made in the OmniWM Settings window are written back here; commit them or `chezmoi apply` overwrites them.
 -- Docs: https://omniwm.app/config/configuration/
 local settings: OmniWMSettings = {
-    -- Trialling OmniWM's own Hyper key in place of Hyperkey.app: holding Caps Lock
-    -- acts as Control+Option+Command (needs Input Monitoring; quit Hyperkey.app so
-    -- the two don't both remap Caps Lock). To go back, set systemHyperTrigger = "None".
+    -- OmniWM provides Hyper: holding Caps Lock acts as Control+Option+Command (needs
+    -- Input Monitoring). A quick tap (<0.3s) toggles Caps Lock; OmniWM has no option to
+    -- change that, Hyperkey.app or Karabiner would be needed for tap-to-Escape.
     -- Keep Shift out of Hyper: Hyper+Shift is the "move" variant of each binding.
     -- If Hyper included Shift, Settings would show Hyper+1 for both switch and move.
     general = {
@@ -188,7 +188,7 @@ local settings: OmniWMSettings = {
         },
     },
 
-    -- Hyper = Control+Option+Command (Caps Lock via Hyperkey.app)
+    -- Hyper = Control+Option+Command (hold Caps Lock)
     hotkeys = {
         { id = "toggleWorkspaceLayout", binding = "Control+Option+Command+Slash" }, -- Dwindle <-> Niri
         { id = "toggleFullscreen", binding = "Control+Option+Command+Comma" }, -- fill the workspace (either layout)
