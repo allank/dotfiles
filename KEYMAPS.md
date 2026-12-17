@@ -215,6 +215,7 @@ Pressing the shortcut for the workspace you're already on returns to the previou
 | `` ⌥⌘⌃ ` `` | Toggle Quake terminal (embedded Ghostty) |
 | `⌥⌘⌃ s` | Show/hide scratchpad |
 | `⌥⌘⌃⇧ s` | Add/remove focused window to/from scratchpad |
+| `⌥⌘⌃ c` | Show/hide Numi calculator (scratchpad 2) |
 
 ### Other
 

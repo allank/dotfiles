@@ -61,6 +61,7 @@ local settings: OmniWMSettings = {
     scratchpads = {
         labels = {
             ["1"] = "pad",
+            ["2"] = "calc",
         },
     },
 
@@ -229,6 +230,7 @@ local settings: OmniWMSettings = {
         { id = "toggleQuakeTerminal", binding = "Control+Option+Command+Grave" },
         { id = "toggleScratchpad.1", binding = "Control+Option+Command+S" },
         { id = "assignFocusedWindowToScratchpad.1", binding = "Control+Option+Shift+Command+S" }, -- press again to return the window to the layout
+        { id = "toggleScratchpad.2", binding = "Control+Option+Command+C" }, -- Numi calculator (app rule below)
         { id = "openCommandPalette", binding = "Command+Space" }, -- was Alfred's key; fall back to Control+Option+Command+Space if rejected
         { id = "openCommandPalette.clipboard", binding = "Command+Option+V" }, -- was Alfred's clipboard key; Shift+Enter pastes, row menu has Paste Without Formatting
         { id = "toggleOverview", binding = "Control+Option+Command+O" },
@@ -244,6 +246,7 @@ local settings: OmniWMSettings = {
         { bundleId = "com.spotify.client", assignToWorkspace = "13" }, -- M
         { bundleId = "md.Obsidian", assignToWorkspace = "14" }, -- N
         { bundleId = "com.apple.Preview", layout = "float" },
+        { bundleId = "com.dmitrynikolaev.numi", scratchpad = 2 }, -- calculator, toggled with Hyper+C
     },
 }
 return settings
