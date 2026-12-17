@@ -223,7 +223,7 @@ Pressing the shortcut for the workspace you're already on returns to the previou
 |-----|--------|
 | `⌥⌘⌃ Tab` | Switch to previous workspace |
 | `⌥⌘⌃⇧ Tab` | Move workspace to monitor on the right (no wrap) |
-| `⌘ Space` | Command palette (`⌘1-6` switch modes: Windows, Menu, Clipboard, Commands, Launcher, Files) |
+| `⌘ Space` | Command palette: unified search over windows, apps and commands (type, then `⌘1-3` open top hits) |
 | `⇧⌘ Space` | Command palette in Files mode |
 | `⌥⌘ V` | Clipboard history (`⇧↩` pastes; row menu has Paste Without Formatting) |
 | `⌥⌘⌃ o` | Overview |
