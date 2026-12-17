@@ -107,7 +107,7 @@ fish, neovim, bat, eza, ripgrep, fd, fzf, jq, starship, grc, chezmoi, gh, rtk, g
 python 3.12, uv, ruff, isort, go, goimports, node, rustup, zig, stylua, tree-sitter-cli, hugo, docker, colima, qemu
 
 ### GUI Apps
-Rex (terminal), Ghostty, OmniWM (window manager, command palette, clipboard history), Hyperkey, Claude, Obsidian, Bitwarden, Spotify, Zotero, Discord and Brave (Home)
+Rex (terminal), Ghostty, OmniWM (window manager, command palette, clipboard history), Hyperkey, Numi, Claude, Obsidian, Bitwarden, Spotify, Zotero, Discord and Brave (Home)
 
 tmux and SwiftBar are still in the Brewfile, left over from the retired tmux-bar setup.
 
