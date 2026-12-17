@@ -50,9 +50,13 @@ local settings: OmniWMSettings = {
         historyEnabled = true,
     },
     -- One search box over windows, apps, commands and files; results show on open (so Clipboard lists history before typing)
+    -- searchedModes leaves out Files: after typing, unified search holds Enter until
+    -- every async search (Apps, Files) answers, and Files (Spotlight) is slow, so Enter
+    -- looked dead. Files mode has its own key, Command+Shift+Space.
     commandPalette = {
         unifiedSearch = true,
         openExpanded = true,
+        searchedModes = { "windows", "applications", "commands" },
     },
     -- Launcher entries show up in the palette (Launcher mode, or unified search)
     launcher = {
@@ -93,7 +97,7 @@ local settings: OmniWMSettings = {
         {
             id = "BEB842B5-E894-4791-9FD1-397C3CDD3538",
             name = "3",
-            layoutType = "default",
+            layoutType = "dwindle",
             monitorAssignment = { type = "main" },
         },
         {
@@ -239,6 +243,7 @@ local settings: OmniWMSettings = {
         { id = "toggleScratchpad.2", binding = "Control+Option+Command+C" }, -- Numi calculator (app rule below)
         { id = "openCommandPalette", binding = "Command+Space" }, -- was Alfred's key; fall back to Control+Option+Command+Space if rejected
         { id = "openCommandPalette.clipboard", binding = "Command+Option+V" }, -- was Alfred's clipboard key; Shift+Enter pastes, row menu has Paste Without Formatting
+        { id = "openCommandPalette.files", binding = "Command+Shift+Space" }, -- Files mode (not in unified search; mode keys like Cmd+6 do nothing there)
         { id = "toggleOverview", binding = "Control+Option+Command+O" },
     },
 
