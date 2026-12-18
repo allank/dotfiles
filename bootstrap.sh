@@ -99,6 +99,10 @@ for tap in steipete/tap anomalyco/tap homeport/tap oven-sh/bun; do
   brew trust "$tap" 2>/dev/null || true
 done
 
+# Riffle's formula lives in its own repo; tap it and trust that one formula
+brew tap allank/riffle https://github.com/allank/riffle 2>/dev/null || true
+brew trust --formula allank/riffle/riffle 2>/dev/null || true
+
 # docker-completion conflicts with docker's bundled completions — unlink if present
 brew unlink docker-completion 2>/dev/null || true
 

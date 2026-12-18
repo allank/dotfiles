@@ -1,5 +1,6 @@
 # Taps
 tap "steipete/tap"
+tap "allank/riffle", "https://github.com/allank/riffle"
 
 # CLI Tools
 brew "fish"
@@ -18,6 +19,7 @@ brew "chezmoi"
 brew "gh"
 brew "rtk"
 brew "googleworkspace-cli"
+brew "allank/riffle/riffle"  # semantic search over Markdown vaults; pulls in onnxruntime
 {{- if eq .profile "home" }}
 brew "cloudflare-wrangler"
 {{- end }}
